@@ -15,6 +15,7 @@ from .model import CipherModel, EncryptionTable
 
 DECIMALS = 4
 VECTOR_CHUNK = 10
+STOCHASTIC_COLUMN_WIDTH = "1.3em"
 _GRAY_ZERO = r"\textcolor{gray}{0}"
 
 
@@ -65,7 +66,8 @@ def stochastic_table(decision: StochasticDecision) -> str:
     message_count = len(decision[0])
     body = [[str(c), *map(_fraction_cell, row)] for c, row in enumerate(decision)]
     header = [r"$C \backslash M$", *map(str, range(message_count))]
-    return _tabular("r|" + "c" * message_count, header, _rows(body))
+    colspec = "r|" + rf"*{{{message_count}}}{{w{{c}}{{{STOCHASTIC_COLUMN_WIDTH}}}}}"
+    return _tabular(colspec, header, _rows(body))
 
 
 def losses_table(entries: Sequence[tuple[str, Fraction, float]]) -> str:
