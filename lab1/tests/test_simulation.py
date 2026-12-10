@@ -1,5 +1,6 @@
 import math
 import random
+from fractions import Fraction
 
 from bayesian_decision.decision import (
     as_stochastic,
@@ -23,7 +24,7 @@ def test_prior_guess_ignores_the_ciphertext(
     decision = prior_guess(variant_model)
 
     assert set(decision) == {0}
-    assert float(deterministic_loss(decision, variant_dist)) == 0.89
+    assert deterministic_loss(decision, variant_dist) == Fraction("0.89")
 
 
 def test_empirical_error_rates_match_average_losses(
