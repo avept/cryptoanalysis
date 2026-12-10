@@ -1,23 +1,20 @@
 from fractions import Fraction
-from pathlib import Path
 
 import pytest
 
-from bayesian_decision.model import CipherModel, load_variant
+from bayesian_decision.model import CipherModel
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 HALF = Fraction(1, 2)
 
 
-def test_variant_5_matches_the_task_dimensions() -> None:
-    model = load_variant(DATA_DIR, 5)
-
-    assert model.message_count == model.key_count == model.ciphertext_count == 20
-    assert model.message_probs[:5] == (Fraction("0.11"),) * 5
-    assert model.message_probs[5:] == (Fraction("0.03"),) * 15
-    assert set(model.key_probs) == {Fraction("0.05")}
-    assert model.encrypt(key=0, message=0) == 5
-    assert model.encrypt(key=19, message=19) == 0
+def test_variant_5_matches_the_task_dimensions(variant_model: CipherModel) -> None:
+    m = variant_model
+    assert m.message_count == m.key_count == m.ciphertext_count == 20
+    assert m.message_probs[:5] == (Fraction("0.11"),) * 5
+    assert m.message_probs[5:] == (Fraction("0.03"),) * 15
+    assert set(m.key_probs) == {Fraction("0.05")}
+    assert m.encrypt(key=0, message=0) == 5
+    assert m.encrypt(key=19, message=19) == 0
 
 
 def test_rejects_distribution_not_summing_to_one() -> None:
