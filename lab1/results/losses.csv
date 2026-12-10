@@ -1,0 +1,4 @@
+decision,loss_exact,loss,error_rate
+bayes_deterministic,1483/2000,0.741500,0.741520
+bayes_stochastic,1483/2000,0.741500,0.742560
+prior_guess,89/100,0.890000,0.890840

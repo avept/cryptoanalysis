@@ -4,6 +4,12 @@
 
 - Вхідні дані варіанта: `data/prob_05.csv` (рядок 1 — P(M), рядок 2 — P(k)) і `data/table_05.csv` (рядок — ключ, стовпець — відкритий текст, значення — індекс шифротексту). Усі індекси починаються з нуля.
 - Код: пакет `src/bayesian_decision`, тести в `tests`.
+  - `model.py` — модель шифру і читання варіанта;
+  - `distributions.py` — P(M, C), P(C), P(M | C);
+  - `decision.py` — баєсівські детерміністична і стохастична вирішуючі функції, їхні середні втрати, базова лінія без аналізу шифротексту;
+  - `simulation.py` — моделювання перехоплень для емпіричної перевірки втрат;
+  - `latex.py`, `__main__.py` — збереження результатів у `results/` (CSV) і `results/tables/` (таблиці для звіту).
+- Імовірності обчислюються точно (`fractions.Fraction`), тому рівні максимуми P(M | C) визначаються без похибки округлення.
 
 ## Запуск
 
@@ -13,4 +19,5 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
 pytest
+python -m bayesian_decision   # --variant, --data-dir, --output, --trials, --seed
 ```
