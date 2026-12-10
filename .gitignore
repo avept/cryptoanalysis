@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.ipynb_checkpoints/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+
+# Course materials (методички, варіанти) — local only
+materials/
