@@ -11,6 +11,7 @@ import random
 from fractions import Fraction
 
 from .distributions import InducedDistributions, Matrix
+from .model import CipherModel
 
 DeterministicDecision = tuple[int, ...]
 StochasticDecision = Matrix
@@ -32,6 +33,12 @@ def deterministic_loss(decision: DeterministicDecision, dist: InducedDistributio
         ),
         Fraction(0),
     )
+
+
+def prior_guess(model: CipherModel) -> DeterministicDecision:
+    """Базова лінія без аналізу шифротексту: завжди найімовірніший апріорі відкритий текст."""
+    best = max(range(model.message_count), key=model.message_probs.__getitem__)
+    return (best,) * model.ciphertext_count
 
 
 def bayes_stochastic(dist: InducedDistributions) -> StochasticDecision:
