@@ -16,3 +16,5 @@ __pycache__/
 
 # Course materials (методички, варіанти) — local only
 materials/
+*.egg-info/
+build/
